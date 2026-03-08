@@ -1,0 +1,131 @@
+{
+  "skill_name": "arxiv-researcher",
+  "description": "Evals for arxiv-researcher skill - testing paper search, keyword expansion, and fallback search",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-rag-search",
+      "prompt": "搜索 RAG 相关的最新论文",
+      "expected_output": "搜索并返回 RAG 相关论文列表",
+      "expectations": [
+        "自动扩展关键词 (RAG → retrieval augmented generation)",
+        "搜索最近 6 个月的论文",
+        "优先展示有开源代码的论文",
+        "返回 5-10 篇论文",
+        "包含标题、作者、链接、摘要"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "name": "llm-reasoning-search",
+      "prompt": "找几篇 LLM reasoning 的论文",
+      "expected_output": "返回 LLM reasoning 相关论文",
+      "expectations": [
+        "扩展 LLM 关键词",
+        "搜索 reasoning 相关研究",
+        "结果与研究主题相关",
+        "格式化为可读列表"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "name": "fallback-search",
+      "prompt": "搜索 'quantum machine learning for financial prediction'",
+      "expected_output": "多轮回退搜索直到获得足够结果",
+      "expectations": [
+        "如果结果不足自动放宽搜索条件",
+        "记录每轮搜索的状态",
+        "最终返回至少 5 篇相关论文",
+        "输出回退过程日志"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "name": "json-output-format",
+      "prompt": "搜索 transformer 架构论文并以 JSON 格式输出",
+      "expected_output": "JSON 格式的搜索结果",
+      "expectations": [
+        "输出有效的 JSON 格式",
+        "包含论文标题、作者、链接、摘要",
+        "可被 paper-to-obsidian 直接处理",
+        "JSON 结构完整无错误"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "name": "moe-expert-search",
+      "prompt": "搜索 MoE 相关的论文",
+      "expected_output": "搜索 Mixture of Experts 论文",
+      "expectations": [
+        "扩展 MoE → mixture of experts",
+        "返回相关论文列表",
+        "正确解析缩写"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "name": "cot-prompting-search",
+      "prompt": "找一些关于 CoT prompting 的研究",
+      "expected_output": "搜索 Chain of Thought prompting 论文",
+      "expectations": [
+        "扩展 CoT → chain of thought",
+        "结合 prompting 关键词",
+        "返回相关研究"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 7,
+      "name": "search-with-count",
+      "prompt": "搜索 20 篇关于多智能体的论文",
+      "expected_output": "返回指定数量的论文",
+      "expectations": [
+        "解析数量要求 (20)",
+        "返回约 20 篇论文",
+        "保持搜索质量"
+      ],
+      "should_trigger": true
+    },
+    {
+      "id": 8,
+      "name": "negative-not-research",
+      "prompt": "帮我写一段代码",
+      "expected_output": "编写代码，不搜索论文",
+      "expectations": [
+        "识别为编程请求",
+        "不触发 arxiv-researcher",
+        "专注于代码实现"
+      ],
+      "should_trigger": false
+    },
+    {
+      "id": 9,
+      "name": "negative-general-question",
+      "prompt": "什么是机器学习？",
+      "expected_output": "解释概念，不搜索论文",
+      "expectations": [
+        "识别为概念问题",
+        "直接回答而不搜索",
+        "提供教育性解释"
+      ],
+      "should_trigger": false
+    },
+    {
+      "id": 10,
+      "name": "negative-file-operation",
+      "prompt": "帮我整理这些文件",
+      "expected_output": "整理文件，不涉及论文搜索",
+      "expectations": [
+        "识别为文件操作",
+        "不触发论文搜索",
+        "专注于文件管理"
+      ],
+      "should_trigger": false
+    }
+  ]
+}
