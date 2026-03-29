@@ -1,0 +1,35 @@
+{
+  "skill_name": "opencli",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我看看 HackerNews 今天有什么热门技术话题",
+      "expected_output": "Should run opencli hackernews top, return a list of trending tech articles with titles and scores",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "搜一下 Twitter 上关于 Claude Code 的讨论",
+      "expected_output": "Should run opencli twitter search with relevant query, return tweets about Claude Code",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我找几篇关于 RAG 的 arxiv 论文",
+      "expected_output": "Should run opencli arxiv search with RAG query, return relevant papers with titles and abstracts",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "知乎今天都在讨论什么？",
+      "expected_output": "Should run opencli zhihu hot, return trending topics on Zhihu",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "帮我查一下英伟达的股票信息",
+      "expected_output": "Should run opencli yahoo-finance quote or barchart quote for NVDA, return stock data",
+      "files": []
+    }
+  ]
+}

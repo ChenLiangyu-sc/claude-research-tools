@@ -1,6 +1,6 @@
 # Claude Research Tools
 
-Claude Code 技能包：学术研究与 GitHub 项目发现工具集。
+Claude Code 技能包：学术研究、GitHub 项目发现、网络数据获取工具集。
 
 ## 包含技能
 
@@ -67,6 +67,35 @@ github-tracker search "mcp" --obsidian
 export GITHUB_TOKEN=your_token_here
 ```
 
+### 3. opencli
+
+将网站和桌面应用变成 CLI 命令 - 60+ 站点、391 个命令、零 LLM 成本。
+
+**功能：**
+- 热榜/热门：HackerNews、知乎、微博、Twitter、B站、Reddit
+- 搜索：Twitter、arXiv、知乎、小红书
+- 阅读：网页全文、Twitter 线程、知乎问答
+- 桌面控制：Cursor、ChatGPT、Notion、Discord
+- 复用 Chrome 登录态，无需额外配置凭证
+
+**使用：**
+```bash
+# 发现可用站点
+opencli list
+
+# 热榜（无需浏览器）
+opencli hackernews top --limit 10
+opencli arxiv search "RAG" --limit 10
+
+# 热榜（需要 Chrome 登录）
+opencli zhihu hot --limit 10
+opencli twitter trending --limit 10
+
+# 搜索
+opencli twitter search "MCP" --filter top --limit 10
+opencli xiaohongshu search "AI工具"
+```
+
 ## 安装（同步到另一台电脑）
 
 将此仓库克隆到本地，然后创建符号链接到 Claude Code skills 目录：
@@ -78,6 +107,7 @@ git clone git@github.com:ChenLiangyu-sc/claude-research-tools.git ~/github/claud
 # 创建符号链接
 ln -s ~/github/claude-research-tools/arxiv-researcher ~/.claude/skills/standard/arxiv-researcher
 ln -s ~/github/claude-research-tools/github-scout ~/.claude/skills/standard/github-scout
+ln -s ~/github/claude-research-tools/opencli ~/.claude/skills/standard/opencli
 
 # 安装 github-scout 依赖
 cd ~/github/claude-research-tools/github-scout && pip install -e .
