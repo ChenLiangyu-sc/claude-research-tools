@@ -1,7 +1,7 @@
 [project]
-name = "github-tracker"
-version = "0.2.0"
-description = "Personal GitHub project discovery and tracking CLI"
+name = "github-scout"
+version = "0.3.0"
+description = "Smart GitHub repository discovery, search and analysis CLI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -21,6 +21,8 @@ classifiers = [
 ]
 dependencies = [
     "requests>=2.32",
+    "urllib3>=2.0,<3.0",
+    "charset-normalizer>=3.0",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +33,7 @@ dev = [
 ]
 
 [project.scripts]
+github-scout = "github_tracker.cli:main"
 github-tracker = "github_tracker.cli:main"
 gh-tracker = "github_tracker.cli:main"
 

@@ -1,0 +1,27 @@
+{
+  "skill_name": "github-scout",
+  "description": "Evals for github-scout skill - testing GitHub project discovery, search, and analysis",
+  "evals": [
+    {
+      "id": 1,
+      "name": "search-mcp-projects",
+      "prompt": "帮我搜一下 GitHub 上有什么好用的 MCP 项目",
+      "expected_output": "Should use github-scout search to find MCP repos with stars and descriptions",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "name": "discover-new-projects",
+      "prompt": "这周有什么新出的热门 AI Agent 项目吗",
+      "expected_output": "Should use github-scout discover --window 7d to find new repos",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "name": "analyze-forks",
+      "prompt": "帮我看看 jackwener/opencli 的 fork 有没有实质性的改进",
+      "expected_output": "Should use github-scout forks to analyze fork quality",
+      "should_trigger": true
+    }
+  ]
+}

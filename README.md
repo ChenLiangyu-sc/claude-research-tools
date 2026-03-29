@@ -1,6 +1,6 @@
 # Claude Research Tools
 
-Claude Code 技能包：学术研究与 GitHub 项目追踪工具集。
+Claude Code 技能包：学术研究与 GitHub 项目发现工具集。
 
 ## 包含技能
 
@@ -27,26 +27,38 @@ python arxiv-researcher/scripts/download_pdf.py 2301.12345
 python arxiv-researcher/scripts/generate_note.py --arxiv 2301.12345
 ```
 
-### 2. github-tracker
+### 2. github-scout
 
-GitHub 项目追踪器 - 发现新项目、跟踪更新、生成周报。
+智能 GitHub 项目发现和分析工具 - 搜索、fork 评分、仓库对比、相关项目发现。
 
 **功能：**
-- 多策略搜索（短语、关键词、topics、README）
-- 项目热度评分
-- 活跃度分析
-- 生成发现报告
+- 多轮搜索策略（短语、关键词、topics、README），自动降级
+- Fork 质量分析和评分
+- 仓库对比（代码差异、依赖变更）
+- 相关项目发现（多策略：topics、语言、依赖、提及）
+- Obsidian 集成（输出 Markdown 笔记）
+- SQLite 去重缓存
 
 **使用：**
 ```bash
-# 安装依赖
-pip install -r github-tracker/requirements.txt
+# 安装
+cd github-scout && pip install -e .
 
-# 追踪项目
-python github-tracker/tracker.py "LLM agent" --min-stars 100
+# 搜索项目
+github-tracker search "mcp"
+github-tracker search "ai agent" --min-stars 500 --verbose
 
-# 或使用可执行文件
-./github-tracker/gh-tracker "RAG vector database"
+# 发现本周新项目
+github-tracker discover --window 7d
+
+# 深度分析
+github-tracker inspect owner/repo
+github-tracker forks owner/repo --limit 20
+github-tracker compare owner/repo other/repo
+github-tracker related owner/repo --limit 20
+
+# Obsidian 输出
+github-tracker search "mcp" --obsidian
 ```
 
 **配置：**
@@ -55,17 +67,23 @@ python github-tracker/tracker.py "LLM agent" --min-stars 100
 export GITHUB_TOKEN=your_token_here
 ```
 
-## 安装
+## 安装（同步到另一台电脑）
 
-将此仓库克隆到 Claude Code skills 目录：
+将此仓库克隆到本地，然后创建符号链接到 Claude Code skills 目录：
 
 ```bash
 # 克隆仓库
-git clone https://github.com/ChenLiangyu-sc/claude-research-tools.git
+git clone git@github.com:ChenLiangyu-sc/claude-research-tools.git ~/github/claude-research-tools
 
-# 创建符号链接到 Claude skills 目录
-ln -s $(pwd)/claude-research-tools/arxiv-researcher ~/.claude/skills/standard/
-ln -s $(pwd)/claude-research-tools/github-tracker ~/.claude/skills/standard/
+# 创建符号链接
+ln -s ~/github/claude-research-tools/arxiv-researcher ~/.claude/skills/standard/arxiv-researcher
+ln -s ~/github/claude-research-tools/github-scout ~/.claude/skills/standard/github-scout
+
+# 安装 github-scout 依赖
+cd ~/github/claude-research-tools/github-scout && pip install -e .
+
+# 安装 arxiv-researcher 依赖
+pip install arxiv requests anthropic
 ```
 
 ## 依赖
@@ -74,8 +92,9 @@ ln -s $(pwd)/claude-research-tools/github-tracker ~/.claude/skills/standard/
 # arxiv-researcher
 pip install arxiv requests anthropic
 
-# github-tracker
-pip install requests rich
+# github-scout
+pip install requests urllib3 charset-normalizer
+# 或 cd github-scout && pip install -e .
 ```
 
 ## 许可证
